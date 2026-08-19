@@ -1,0 +1,86 @@
+@use '../abstracts/functions' as *;
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *; 
+
+.assignment-1 {
+    min-height: 100vh;
+    background: $color-background;
+    @include flex-center; 
+    padding: rem(30) rem(20);
+    overflow: hidden;
+    
+    .card-section {
+        width: 100%;
+        @include flex-center; 
+    }
+
+    .card-container {
+        position: relative;
+        width: $container-width;
+        height: $container-height;
+    }
+
+    .card {
+        position: absolute;
+        top: $card-top;
+        left: $card-left;
+        width: $card-width;
+        height: $card-height;
+        background: $color-white;
+        border-radius: $card-radius;
+        overflow: hidden;
+        cursor: pointer;
+        transform:
+            translate(var(--x, 0px), var(--y, 0px))
+            scale(var(--scale, 1));
+        box-shadow: $card-shadow;
+        transition:
+            transform $card-transition,
+            box-shadow $card-transition;
+            
+        &.active {
+            transform: translate(0, 0);
+        }
+        
+        &:hover {
+            box-shadow: $card-hover-shadow;
+        }
+    }
+
+    .card-image {
+        width: 100%;
+        height: $card-image-height;
+        overflow: hidden;
+    }
+
+    .card-img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        transition: transform $image-transition;
+    }
+
+    .card:hover .card-img {
+        transform: scale($image-hover-scale);
+    }
+
+    .card-content {
+        padding: $card-padding;
+        background: $color-white;
+    }
+
+    .card-title {
+        margin-bottom: rem(12);
+        color: $color-title;
+        font-size: rem(22);
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .card-description {
+        color: $color-description;
+        font-size: rem(15);
+        line-height: 1.5;
+    }
+}

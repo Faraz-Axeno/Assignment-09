@@ -1,0 +1,276 @@
+@use '../abstracts/variables' as *;
+
+.assignment-2 {
+    min-height: 100vh;
+    background: $color-pricing-bg;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    margin-bottom: 50px;
+    
+
+    .section-title {
+        color: $color-white;
+        margin-bottom: 40px;
+        font-size: 30px;
+        text-align: center;
+    }
+
+    .price-section {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        gap: 25px;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 950px;
+        margin-bottom: 20px;
+    }
+
+    .price-section-card {
+        background: $color-card-bg;
+        width: 275px;
+        padding: 30px 25px 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .ribbon {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            width: 110px;
+            height: 110px;
+            overflow: hidden;
+            z-index: 5;
+
+            &::before,
+            &::after {
+                position: absolute;
+                content: '';
+                z-index: -1;
+                border: 4px solid darken($color-premium, 20%);
+
+            }
+
+            &::before {
+                top: -2.3px;
+                right: 7.5%;
+                border-top-color: transparent;
+                border-right-color: transparent;
+                transform: rotate(270deg);
+            }
+
+            &::after {
+                bottom: 9.6px;
+                left: -1.77px;
+                border-bottom-color: transparent;
+                border-left-color: transparent;
+                transform: rotate(-268deg);
+            }
+
+            .Ribbon-span {
+                position: absolute;
+                width: 160px;
+                padding: 8px 0;
+                background-color: $color-premium;
+                color: $color-white;
+                font-size: 9px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-align: center;
+                transform: rotate(-45deg);
+                left: -32px;
+                top: 22px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        .price-tag {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            z-index: 1;
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 4px;
+                border-radius: 50%;
+                z-index: -1;
+            }
+
+            .price-currency,
+            .price-amount {
+                position: relative;
+                z-index: 2;
+                color: $color-white;
+            }
+
+            .price-currency {
+                font-size: 14px;
+                font-weight: 600;
+                margin-top: -15px;
+                margin-right: 2px;
+            }
+
+            .price-amount {
+                font-size: 34px;
+                font-weight: 700;
+            }
+        }
+
+        .price-tag-heading {
+            font-size: 16px;
+            font-weight: 700;
+            color: $color-text-main;
+            margin-bottom: 20px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &::before,
+            &::after {
+                content: '';
+                flex: 1;
+                height: 1px;
+                margin: 0 10px;
+            }
+        }
+
+        .price-content {
+            width: 100%;
+            margin-bottom: 30px;
+
+            .detail-points {
+                display: flex;
+                align-items: center;
+                font-size: 11px;
+                color: $color-text-main;
+                padding: 10px 0;
+                font-weight: 600;
+
+                .feature-text {
+                    flex-grow: 1;
+                    text-align: left;
+                }
+
+                .icon {
+                    font-size: 12px;
+                    font-weight: 900;
+                }
+
+                .check {
+                    color: $color-ultimate;
+                }
+
+                .cross {
+                    color: $color-cross;
+                }
+            }
+        }
+
+        .price-btn {
+            padding: 10px 0;
+            width: 140px;
+            border-radius: 25px;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: auto;
+        }
+
+        &.basic {
+            .price-tag {
+                border: 2px solid rgba($color-basic, 0.4);
+
+                &::before {
+                    background-color: $color-basic;
+                }
+            }
+
+            .price-tag-heading::before,
+            .price-tag-heading::after {
+                background: rgba($color-basic, 0.3);
+            }
+
+            .price-btn {
+                border: 2px solid $color-basic;
+                color: $color-basic;
+
+                &:hover {
+                    background: $color-basic;
+                    color: $color-white;
+                }
+            }
+        }
+
+        &.premium {
+            .price-tag {
+                border: 2px solid rgba($color-premium, 0.4);
+
+                &::before {
+                    background-color: $color-premium;
+                }
+            }
+
+            .price-tag-heading::before,
+            .price-tag-heading::after {
+                background: rgba($color-premium, 0.3);
+            }
+
+            .price-btn {
+                background: transparent;
+                border: 2px solid $color-premium;
+                color: $color-premium;
+
+                &:hover {
+                    background: $color-premium;
+                    color: $color-white;
+                }
+            }
+        }
+
+        &.ultimate {
+            .price-tag {
+                border: 2px solid rgba($color-ultimate, 0.4);
+
+                &::before {
+                    background-color: $color-ultimate;
+                }
+            }
+
+            .price-tag-heading::before,
+            .price-tag-heading::after {
+                background: rgba($color-ultimate, 0.3);
+            }
+
+            .price-btn {
+                border: 2px solid $color-ultimate;
+                color: $color-ultimate;
+
+                &:hover {
+                    background: $color-ultimate;
+                    color: $color-white;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,157 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.assignment-3 {
+    background-color: $color-white;
+    font-family: Arial, Helvetica, sans-serif;
+    color: $color-text-main;
+    padding: 40px 20px;
+
+    .mag-container {
+        max-width: $container-max;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 20px;
+    }
+
+    .overlay-card {
+        position: relative;
+        overflow: hidden;
+        @include image-overlay-gradient;
+
+        .overlay-img {
+            position: absolute;
+            top: 0; 
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 0; 
+            padding: 25px;
+            color: $color-white;
+            z-index: 3;
+            @include flex-column;
+            justify-content: flex-end;
+            
+            .card-date {
+                font-size: 11px;
+                margin-bottom: 5px;
+            }
+            
+            .card-title {
+                font-size: 15px;
+                font-weight: 500;
+                line-height: 1.4;
+                margin: 0;
+                @include text-clamp(2);
+            }
+        }
+    }
+
+    .mag-featured {
+        display: flex;
+        flex-wrap: wrap; 
+        gap: $gap-standard;
+        margin-bottom: 40px;
+        
+        .overlay-card {
+            flex: 1 1 calc(50% - (#{$gap-standard} / 2));
+            min-width: 300px; 
+            height: 250px; 
+        }
+    }
+
+    .mag-split-content {
+        display: flex; 
+        flex-wrap: wrap; 
+        gap: $gap-large;
+
+        .recent-posts {
+            flex: 1 1 calc(66.666% - (#{$gap-large} / 2));
+            min-width: 320px; 
+            
+            .large-hero {
+                height: 350px;
+                margin-bottom: $gap-standard;
+                width: 100%;
+
+                .card-title {
+                    font-size: 18px; 
+                }
+            }
+
+            .recent-small-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: $gap-standard;
+                
+                .recent-item {
+                    flex: 1 1 calc(50% - (#{$gap-standard} / 2));
+                    min-width: 220px; 
+                    
+                    .recent-img {
+                        width: 100%;
+                        height: 150px;
+                        object-fit: cover;
+                        display: block;
+                        margin-bottom: 10px;
+                    }
+
+                    .recent-date {
+                        font-size: 11px;
+                        color: $color-text-muted;
+                        display: block;
+                        margin-bottom: 5px;
+                    }
+
+                    .recent-title {
+                        font-size: 14px;
+                        font-weight: 500;
+                        line-height: 1.4;
+                        margin: 0;
+                        @include text-clamp(2);
+                    }
+                }
+            }
+        }
+
+        .popular-posts {
+            flex: 1 1 calc(33.333% - (#{$gap-large} / 2));
+            min-width: 300px; 
+            
+            .popular-list {
+                @include flex-column;
+                gap: $gap-standard;
+            }
+
+            .popular-item {
+                display: flex; 
+                gap: 15px;
+
+                .popular-img {
+                    width: 80px;
+                    height: 80px;
+                    object-fit: cover;
+                    display: block;
+                    flex-shrink: 0; 
+                }
+
+                .popular-title {
+                    font-size: 13px;
+                    font-weight: 500;
+                    line-height: 1.4;
+                    margin: -2px 0 0; 
+                }
+            }
+        }
+    }
+}
